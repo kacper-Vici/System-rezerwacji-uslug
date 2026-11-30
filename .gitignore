@@ -1,0 +1,14 @@
+# ustawienia IDE
+.idea/
+.vs/
+.vscode/
+
+# budowanie
+cmake-build-*/
+build/
+out/
+*.exe
+
+# dane robocze i wygenerowane pliki
+dane/
+raporty/
