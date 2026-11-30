@@ -3,3 +3,5 @@
 //
 
 #include "Usluga.h"
+// Na razie brak dodatkowej implementacji – wszystko znajduje się w Usluga.h
+// Poznbiej wyczytywanie z pliku .txt lub bazy danych

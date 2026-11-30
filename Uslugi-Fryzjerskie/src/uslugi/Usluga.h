@@ -34,6 +34,9 @@ class Usluga {
 
         // czysta virtualna metoda polegajaca na przymusowym wprowadzeniu danych [np. musi wpisac nazwe]
         [[nodiscard]] virtual std::string nazwaUslugi() const = 0;
+
+    
+        // gettery i settery
 };
 
 
