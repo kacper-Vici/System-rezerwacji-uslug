@@ -4,9 +4,36 @@
 
 #ifndef USLUGI_FRYZJERSKIE_USLUGA_H
 #define USLUGI_FRYZJERSKIE_USLUGA_H
+#include <string>
 
 
 class Usluga {
+    protected:
+        int id_ = 0;
+        int idSalonu_ = 0; // po pozniejszej implementacji w poszczgolnych salonach
+        int czasNaUslugeMin_ = 0;
+        double cenaBazowa_ =0  ;
+        std::string nazwaUslugi_;
+
+        // Konstruktor
+        Usluga(int id, int idSalonu, std::string nazwa, double cenaBazowa, int czasMin):
+                    id_(id),
+                    idSalonu_(idSalonu),
+                    czasNaUslugeMin_(czasMin),
+                    cenaBazowa_(cenaBazowa),
+                    nazwaUslugi_(nazwa) {}
+
+    public:
+        //  destruktor
+        virtual ~Usluga() = default;
+
+        //                 ustawiona wartosc domyslna dla vatu 23% mozna ja podmienic w funkcjach dziedziczanych i wywulujacyj ja
+        virtual double cenaPoPodatkach(double wartoscPodatku = 0.23) const {
+            return cenaBazowa_ * (1 - wartoscPodatku);
+        }
+
+        // czysta virtualna metoda polegajaca na przymusowym wprowadzeniu danych [np. musi wpisac nazwe]
+        [[nodiscard]] virtual std::string nazwaUslugi() const = 0;
 };
 
 
