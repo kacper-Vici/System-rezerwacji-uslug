@@ -7,7 +7,10 @@ set(CMAKE_CXX_STANDARD 17)
 file(GLOB_RECURSE PATHS src/*.cpp)
 
 # poleca kompilatorowi zbudować jeden główny program wykonywalny o nazwie Uslugi_Fryzjerskie, wykorzystując wszystkie pliki źródłowe zebrane wcześniej w zmiennej ZRODLA
-add_executable(Uslugi_Fryzjerskie ${PATHS})
+add_executable(Uslugi_Fryzjerskie ${PATHS}
+        src/interfejs/Tabela.h
+        src/interfejs/Menu.cpp
+        src/interfejs/Menu.h)
 
 # Pozwala na krótkie #include "Usluga.h" oraz #include "tabulate.hpp" w całym projekcie
 target_include_directories(Uslugi_Fryzjerskie PRIVATE src src/uslugi external)

@@ -1,0 +1,8 @@
+//
+// Created by slawe on 30.11.2026.
+//
+
+#ifndef USLUGI_FRYZJERSKIE_TABELA_H
+#define USLUGI_FRYZJERSKIE_TABELA_H
+
+#endif //USLUGI_FRYZJERSKIE_TABELA_H
