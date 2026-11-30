@@ -1,0 +1,13 @@
+//
+// Created by slawe on 30.11.2026.
+//
+
+#ifndef SYSTEM_REZERWACJI_USLUG_BAZATXT_H
+#define SYSTEM_REZERWACJI_USLUG_BAZATXT_H
+
+
+class BazaTxt {
+};
+
+
+#endif //SYSTEM_REZERWACJI_USLUG_BAZATXT_H

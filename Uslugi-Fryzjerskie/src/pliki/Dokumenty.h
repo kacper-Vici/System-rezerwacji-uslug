@@ -1,0 +1,14 @@
+//
+// Created by slawe on 30.11.2026.
+//
+
+#ifndef SYSTEM_REZERWACJI_USLUG_DOKUMENTY_H
+#define SYSTEM_REZERWACJI_USLUG_DOKUMENTY_H
+
+
+class Dokumenty
+{
+};
+
+
+#endif //SYSTEM_REZERWACJI_USLUG_DOKUMENTY_H
