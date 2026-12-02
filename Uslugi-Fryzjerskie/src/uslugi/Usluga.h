@@ -27,16 +27,17 @@ class Usluga {
         //  destruktor
         virtual ~Usluga() = default;
 
+        // czysta virtualna metoda polegajaca na przymusowym wprowadzeniu danych [np. musi wpisac nazwe]
         //                 ustawiona wartosc domyslna dla vatu 23% mozna ja podmienic w funkcjach dziedziczanych i wywulujacyj ja
-        virtual double cenaPoPodatkach(double wartoscPodatku = 0.23) const {
-            return cenaBazowa_ * (1 - wartoscPodatku);
+        [[nodiscard]] virtual double cenaPoPodatkach(double wartoscPodatku = 0.23, double rabat = 0) const {
+            return cenaBazowa_*(1 - rabat) * (1 + wartoscPodatku);
         }
 
-        // czysta virtualna metoda polegajaca na przymusowym wprowadzeniu danych [np. musi wpisac nazwe]
         [[nodiscard]] virtual std::string nazwaUslugi() const = 0;
         [[nodiscard]] virtual double cena() const = 0;
+        [[nodiscard]] virtual int idUslugi() const = 0;
 
-    
+
         // gettery i settery
 };
 
