@@ -22,20 +22,28 @@ Koloryzacja::Koloryzacja(
 }
 
 [[nodiscard]] std::string Koloryzacja::nazwaUslugi() const {
-    return Usluga::nazwaUslugi();
+    return nazwaUslugi_; // dokładnie taka nazwa pola, jaka jest w Usluga.h
 }
 
 [[nodiscard]] double Koloryzacja::cena() const {
-    return Usluga::cena();
+    return cenaBazowa_;
+}
+
+[[nodiscard]] int Koloryzacja::idUslugi() const {
+    return id_;
+}
+
+[[nodiscard]] int Koloryzacja::czasMinut() const {
+    return czasNaUslugeMin_;
+}
+
+[[nodiscard]] std::string Koloryzacja::kategoria() const {
+    return kategoria_;
 }
 
 [[nodiscard]] double Koloryzacja::cenaPoPodatkach(double wartoscPodatku, double rabat) const {
     double uzytyRabat = (rabat > 0.0) ? rabat : rabatZaKoloryzacje_;
     return Usluga::cenaPoPodatkach(wartoscPodatku, uzytyRabat);
-}
-
-[[nodiscard]] int Koloryzacja::idUslugi() const {
-    return Usluga::idUslugi();
 }
 
 [[nodiscard]] std::string Koloryzacja::rodzajKoloryzacji() const {

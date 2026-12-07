@@ -28,12 +28,26 @@ Strzyzenie::Strzyzenie(
 
  // gettery
 
+
 [[nodiscard]] std::string Strzyzenie::nazwaUslugi() const {
-    return Usluga::nazwaUslugi();
+    return nazwaUslugi_;
 }
 
 [[nodiscard]] double Strzyzenie::cena() const {
-    return Usluga::cena();
+    return cenaBazowa_;
+}
+
+[[nodiscard]] int Strzyzenie::idUslugi() const {
+    return id_;
+}
+
+
+[[nodiscard]] int Strzyzenie::czasMinut() const {
+    return czasNaUslugeMin_;
+}
+
+[[nodiscard]] std::string Strzyzenie::kategoria() const {
+    return kategoria_;
 }
 
 [[nodiscard]] double Strzyzenie::cenaPoPodatkach(double wartoscPodatku, double rabat) const {
@@ -41,9 +55,6 @@ Strzyzenie::Strzyzenie(
     return Usluga::cenaPoPodatkach(wartoscPodatku, uzytyRabat);
 }
 
-[[nodiscard]] int Strzyzenie::idUslugi() const {
-    return Usluga::idUslugi();
-}
 
 [[nodiscard]] std::string Strzyzenie::dlugoscWlosow() const {
     return dlugoscWlosow_;

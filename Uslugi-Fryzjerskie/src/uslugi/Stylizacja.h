@@ -11,6 +11,7 @@ class Stylizacja: public Usluga {
     private:
         std::string rodzajStylizacji_;
         std::string dodatatkoweStylizacje_;
+        std::string kategoria_ = "stylizacja";
     public:
         double rabatZaStylizacje_;
 
@@ -30,6 +31,8 @@ class Stylizacja: public Usluga {
     [[nodiscard]] double cena() const override;
     [[nodiscard]] double cenaPoPodatkach(double wartoscPodatku, double rabat) const override;
     [[nodiscard]] int idUslugi() const override;
+    [[nodiscard]] int czasMinut() const override;
+    [[nodiscard]] std::string kategoria() const override;
     [[nodiscard]] std::string rodzajStylizacji() const;
     [[nodiscard]] std::string dodatatkoweStylizacje() const;
 };

@@ -13,6 +13,7 @@ class Strzyzenie: public Usluga{
     private:
         std::string rodzajStrzyzenia_;
         std::string dlugoscWlosow_;
+        std::string kategoria_ = "strzyzenie";
     public:
         double rabatZaStrzyzenie_;
 
@@ -32,6 +33,8 @@ class Strzyzenie: public Usluga{
     [[nodiscard]] double cena() const override;
     [[nodiscard]] double cenaPoPodatkach(double wartoscPodatku, double rabat) const override;
     [[nodiscard]] int idUslugi() const override;
+    [[nodiscard]] int czasMinut() const override;
+    [[nodiscard]] std::string kategoria() const override;
     [[nodiscard]] std::string dlugoscWlosow() const;
     [[nodiscard]] std::string rodzajStrzyzenia() const;
 

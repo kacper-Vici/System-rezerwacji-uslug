@@ -36,6 +36,8 @@ class Usluga {
         [[nodiscard]] virtual std::string nazwaUslugi() const = 0;
         [[nodiscard]] virtual double cena() const = 0;
         [[nodiscard]] virtual int idUslugi() const = 0;
+        [[nodiscard]] virtual int czasMinut() const = 0;
+        [[nodiscard]] virtual std::string kategoria() const = 0;
 
 
         // gettery i settery

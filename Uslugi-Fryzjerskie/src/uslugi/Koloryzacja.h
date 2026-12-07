@@ -9,6 +9,7 @@ private:
     std::string rodzajKoloryzacji_;
     std::string kolorFarby_;
     double rabatZaKoloryzacje_;
+    std::string kategoria_ = "koloryzacja";
 
 public:
     Koloryzacja(
@@ -27,6 +28,8 @@ public:
     [[nodiscard]] double cena() const override;
     [[nodiscard]] double cenaPoPodatkach(double wartoscPodatku, double rabat) const override;
     [[nodiscard]] int idUslugi() const override;
+    [[nodiscard]] int czasMinut() const override;
+    [[nodiscard]] std::string kategoria() const override;
     [[nodiscard]] std::string rodzajKoloryzacji() const;
     [[nodiscard]] std::string kolorFarby() const;
     [[nodiscard]] double rabatZaKoloryzacje() const;

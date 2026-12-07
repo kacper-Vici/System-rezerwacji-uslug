@@ -22,13 +22,26 @@ Stylizacja::Stylizacja(
 }
 
 
-//gettery 
+//gettery
 [[nodiscard]] std::string Stylizacja::nazwaUslugi() const {
-    return Usluga::nazwaUslugi();
+    return nazwaUslugi_;
 }
 
 [[nodiscard]] double Stylizacja::cena() const {
-    return Usluga::cena();
+    return cenaBazowa_;
+}
+
+[[nodiscard]] int Stylizacja::idUslugi() const {
+    return id_;
+}
+
+
+[[nodiscard]] std::string Stylizacja::kategoria() const {
+    return kategoria_;
+}
+
+[[nodiscard]] int Stylizacja::czasMinut() const {
+    return id_;
 }
 
 [[nodiscard]] double Stylizacja::cenaPoPodatkach(double wartoscPodatku, double rabat) const {
@@ -36,9 +49,6 @@ Stylizacja::Stylizacja(
     return Usluga::cenaPoPodatkach(wartoscPodatku, uzytyRabat);
 }
 
-[[nodiscard]] int Stylizacja::idUslugi() const {
-    return Usluga::idUslugi();
-}
 
 [[nodiscard]] std::string Stylizacja::rodzajStylizacji() const {
     return rodzajStylizacji_;
