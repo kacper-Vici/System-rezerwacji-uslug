@@ -14,12 +14,12 @@ class Strzyzenie: public Usluga{
         std::string rodzajStrzyzenia_;
         std::string dlugoscWlosow_;
     public:
-        double rabatZaStzyrzenie_;
+        double rabatZaStrzyzenie_;
 
         Strzyzenie(int id, int idSalonu, int czasNaUsluge, double cenaBazowa,const std::string& nazwaUslugi,const std::string& dlugoscWlosow,const std::string& rodzajStrzyzenia, double rabatZaStrzyrzenie);
 
 
-    //gettery
+    //gettery w pamieci
     [[nodiscard]] std::string nazwaUslugi() const override;
     [[nodiscard]] double cena() const override;
     [[nodiscard]] double cenaPoPodatkach(double wartoscPodatku, double rabat) const override;
