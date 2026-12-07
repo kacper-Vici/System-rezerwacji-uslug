@@ -16,7 +16,15 @@ class Strzyzenie: public Usluga{
     public:
         double rabatZaStrzyzenie_;
 
-        Strzyzenie(int id, int idSalonu, int czasNaUsluge, double cenaBazowa,const std::string& nazwaUslugi,const std::string& dlugoscWlosow,const std::string& rodzajStrzyzenia, double rabatZaStrzyrzenie);
+        Strzyzenie(
+            int id,
+            int idSalonu,
+            int czasNaUsluge,
+            double cenaBazowa,
+            const std::string& nazwaUslugi,
+            const std::string& dlugoscWlosow,
+            const std::string& rodzajStrzyzenia,
+            double rabatZaStrzyrzenie);
 
 
     //gettery w pamieci
@@ -26,6 +34,8 @@ class Strzyzenie: public Usluga{
     [[nodiscard]] int idUslugi() const override;
     [[nodiscard]] std::string dlugoscWlosow() const;
     [[nodiscard]] std::string rodzajStrzyzenia() const;
+
+    // TODO: mozna zrobic pozniej settery w pamieci
 };
 
 
