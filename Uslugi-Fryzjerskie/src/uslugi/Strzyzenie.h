@@ -35,7 +35,6 @@ class Strzyzenie: public Usluga{
     [[nodiscard]] std::string dlugoscWlosow() const;
     [[nodiscard]] std::string rodzajStrzyzenia() const;
 
-    // TODO: mozna zrobic pozniej settery w pamieci
 };
 
 

@@ -52,5 +52,4 @@ Strzyzenie::Strzyzenie(
 [[nodiscard]] std::string Strzyzenie::rodzajStrzyzenia() const {
     return rodzajStrzyzenia_;
 
-    // TODO: Mozna pozniej zrobic jeszcze settery do pol do ktorych beda potrzebe
 }
