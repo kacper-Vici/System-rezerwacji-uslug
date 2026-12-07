@@ -10,7 +10,9 @@ file(GLOB_RECURSE PATHS src/*.cpp)
 add_executable(Uslugi_Fryzjerskie ${PATHS}
         src/interfejs/Tabela.h
         src/interfejs/Menu.cpp
-        src/interfejs/Menu.h)
+        src/interfejs/Menu.h
+        src/salony/Salon.cpp
+        src/salony/Salon.h)
 
 # Pozwala na krótkie #include "Usluga.h" oraz #include "tabulate.hpp" w całym projekcie
 target_include_directories(Uslugi_Fryzjerskie PRIVATE src src/uslugi external)
