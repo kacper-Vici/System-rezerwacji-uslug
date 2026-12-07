@@ -25,3 +25,30 @@ Strzyzenie::Strzyzenie(
 
         //ustawienie wartosci
 }
+
+ // gettery
+
+[[nodiscard]] std::string Strzyzenie::nazwaUslugi() const {
+    return Usluga::nazwaUslugi();
+}
+
+[[nodiscard]] double Strzyzenie::cena() const {
+    return Usluga::cena();
+}
+
+[[nodiscard]] double Strzyzenie::cenaPoPodatkach(double wartoscPodatku, double rabat) const {
+    double uzytyRabat = (rabat > 0.0) ? rabat : rabatZaStrzyzenie_;
+    return Usluga::cenaPoPodatkach(wartoscPodatku, uzytyRabat);
+}
+
+[[nodiscard]] int Strzyzenie::idUslugi() const {
+    return Usluga::idUslugi();
+}
+
+[[nodiscard]] std::string Strzyzenie::dlugoscWlosow() const {
+    return dlugoscWlosow_;
+}
+
+[[nodiscard]] std::string Strzyzenie::rodzajStrzyzenia() const {
+    return rodzajStrzyzenia_;
+}
