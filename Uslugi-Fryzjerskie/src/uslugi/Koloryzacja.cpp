@@ -26,16 +26,19 @@ Koloryzacja::Koloryzacja(
 }
 
 [[nodiscard]] double Koloryzacja::cena() const {
-    return cenaBazowa_;
+    return cenaBazowa_ + 40.0;
+    // zmienic pozniej na inna cene (na dynamiczny a nie na staly)
+}
+
+[[nodiscard]] int Koloryzacja::czasMinut() const {
+    return czasNaUslugeMin_ + 30;
+    // zmienic pozniej inny czas (na dynamiczny a nie na staly)
 }
 
 [[nodiscard]] int Koloryzacja::idUslugi() const {
     return id_;
 }
 
-[[nodiscard]] int Koloryzacja::czasMinut() const {
-    return czasNaUslugeMin_;
-}
 
 [[nodiscard]] std::string Koloryzacja::kategoria() const {
     return kategoria_;

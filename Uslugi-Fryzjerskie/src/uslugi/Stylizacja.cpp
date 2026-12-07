@@ -41,7 +41,7 @@ Stylizacja::Stylizacja(
 }
 
 [[nodiscard]] int Stylizacja::czasMinut() const {
-    return id_;
+    return czasNaUslugeMin_;
 }
 
 [[nodiscard]] double Stylizacja::cenaPoPodatkach(double wartoscPodatku, double rabat) const {
