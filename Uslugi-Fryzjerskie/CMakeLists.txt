@@ -19,3 +19,10 @@ target_include_directories(Uslugi_Fryzjerskie PRIVATE src src/uslugi external)
 if (MSVC)
     target_compile_options(Uslugi_Fryzjerskie PRIVATE /utf-8)
 endif()
+
+add_executable(test_dokumenty
+        src/main.cpp
+        src/pliki/Dokumenty.h
+        src/pliki/Dokumenty.cpp
+)
+target_include_directories(test_dokumenty PRIVATE src)
