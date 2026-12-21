@@ -8,12 +8,12 @@
 
     class Rezerwacja {
     public:
-        class Termin {  //klasa wewnetrzna, przedzial czasu jedenj wizyty w danym dniu.
+        class Termin {
         public:
-            Termin(std::string data, int poczatek, int koniec); //tworzy termin, data w formacie rok,miesiac,dzien, godzina w minutach od polnocy
-            bool kolidujeZ(const Termin& inny) const; // true, gdy terminy są tego samego dnia i godziny na siebie nachodzą
+            Termin(std::string data, int poczatek, int koniec);
+            bool kolidujeZ(const Termin& inny) const;
             const std::string& data() const;
-            int poczatek() const;                    // data i godziny w minutach od polnocy
+            int poczatek() const;
             int koniec() const;
             std::string godziny() const; //godziny jako tekst do wyswietlenia
             static int naMinuty (const std::string& hhmm);
@@ -23,13 +23,13 @@
             int poczatek_, koniec_;
         };
         enum class Status { Aktywna, Anulowana };
-        // Wszystkie dane jednej wizyty, w kolejnosci jak w pliku
+
         Rezerwacja(int id, int idFryzjera, int idUslugi,
             Termin termin, std::string klient, std::string telefon, double cena, Status status = Status::Aktywna);
-        // Zapis i odczyt jednej linii pliku rezerwacje.txt
+
         std::string doLinii() const;
         static Rezerwacja zLinii(const std::string& linia);
-        // Gettery
+
         int id() const;
         int idFryzjera() const;
         int idUslugi() const;
