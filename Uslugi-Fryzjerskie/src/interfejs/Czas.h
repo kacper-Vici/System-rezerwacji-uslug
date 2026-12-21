@@ -1,27 +1,25 @@
 //
-// Created by slawe on 19.12.2026.
-//
-
-//
-// Pomocnicze funkcje daty i czasu (format daty RRRR-MM-DD, godziny w minutach od polnocy).
+// Pomocnicze funkcje: data i czas (format RRRR-MM-DD, godziny w minutach od polnocy)
+// oraz sprawdzanie tekstu wpisanego w menu (telefon, imie).
 //
 
 #ifndef USLUGI_FRYZJERSKIE_CZAS_H
 #define USLUGI_FRYZJERSKIE_CZAS_H
-
+#include <cctype>
 #include <ctime>
 #include <string>
 
 namespace czas {
 
-    // Aktualny czas lokalny (bezpiecznie dla Windows i Linuxa)
+    // Aktualny czas lokalny (MSVC, MinGW i Linux)
     inline std::tm terazLokalnie() {
         const std::time_t t = std::time(nullptr);
         std::tm wynik{};
-#ifdef _WIN32
+#if defined(_MSC_VER)
         localtime_s(&wynik, &t);
 #else
-        localtime_r(&t, &wynik);
+        const std::tm* lokalny = std::localtime(&t);   // dziala tez w MinGW (CLion na Windowsie)
+        if (lokalny != nullptr) wynik = *lokalny;
 #endif
         return wynik;
     }
@@ -59,5 +57,42 @@ namespace czas {
     }
 
 } // namespace czas
+
+namespace walidacja {
+
+    // "600 200-300" / "+48600200300" -> "600200300"; pusty napis, gdy numer jest niepoprawny
+    inline std::string normalizujTelefon(const std::string& telefon) {
+        std::string cyfry;
+        for (std::size_t i = 0; i < telefon.size(); ++i) {
+            const unsigned char c = static_cast<unsigned char>(telefon[i]);
+            if (std::isdigit(c)) {
+                cyfry += static_cast<char>(c);
+            } else if (c == ' ' || c == '-' || (c == '+' && i == 0)) {
+                continue;
+            } else {
+                return "";
+            }
+        }
+        if (cyfry.rfind("0048", 0) == 0) cyfry.erase(0, 4);
+        else if (cyfry.size() == 11 && cyfry.rfind("48", 0) == 0) cyfry.erase(0, 2);
+        return cyfry.size() == 9 ? cyfry : "";
+    }
+
+    // Obcina spacje i zamienia znaki, ktore psulyby plik (srednik, znaki sterujace)
+    inline std::string oczyscTekst(const std::string& tekst) {
+        std::string wynik;
+        for (const char znak : tekst) {
+            const unsigned char c = static_cast<unsigned char>(znak);
+            const char wstaw = (znak == ';' || c < 32) ? ' ' : znak;
+            if (wstaw == ' ' && !wynik.empty() && wynik.back() == ' ') continue;
+            wynik += wstaw;
+        }
+        const auto start = wynik.find_first_not_of(' ');
+        if (start == std::string::npos) return "";
+        const auto koniec = wynik.find_last_not_of(' ');
+        return wynik.substr(start, koniec - start + 1);
+    }
+
+} // namespace walidacja
 
 #endif //USLUGI_FRYZJERSKIE_CZAS_H
